@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#090C12"/>
+  <rect x="64" y="64" width="384" height="384" rx="40" fill="#111622" stroke="#1E293B" stroke-width="10"/>
+  <!-- Periodic cell wireframe -->
+  <polygon points="156,144 356,144 356,344 156,344" fill="none" stroke="#334155" stroke-width="6" stroke-dasharray="14 10"/>
+  <!-- Urea-inspired atom cluster (no bonds, atom spheres only) -->
+  <circle cx="256" cy="248" r="38" fill="#475569" stroke="#94A3B8" stroke-width="4"/>
+  <circle cx="256" cy="164" r="32" fill="#EF4444" stroke="#FCA5A5" stroke-width="4"/>
+  <circle cx="178" cy="296" r="34" fill="#3B82F6" stroke="#93C5FD" stroke-width="4"/>
+  <circle cx="334" cy="296" r="34" fill="#3B82F6" stroke="#93C5FD" stroke-width="4"/>
+  <circle cx="136" cy="248" r="20" fill="#F8FAFC"/>
+  <circle cx="182" cy="364" r="20" fill="#F8FAFC"/>
+  <circle cx="376" cy="248" r="20" fill="#F8FAFC"/>
+  <circle cx="330" cy="364" r="20" fill="#F8FAFC"/>
+  <!-- Selection ring -->
+  <circle cx="256" cy="248" r="48" fill="none" stroke="#FACC15" stroke-width="6"/>
+</svg>

@@ -1,0 +1,8 @@
+{
+  "name": "Molecule ID Labeller",
+  "description": "Interactive 3D molecular dynamics XYZ and extended XYZ atom-by-atom molecule ID labelling workstation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
