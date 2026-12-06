@@ -80,6 +80,14 @@ import {
   SavedProjectsModal,
 } from './components/Modals';
 import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineStatusBadge } from './components/OfflineStatusBadge';
+import { ServiceWorkerToast } from './components/ServiceWorkerToast';
+import { useOnlineStatus } from './hooks/useOnlineStatus';
+import { usePwaLifecycle } from './hooks/usePwaLifecycle';
+import {
+  getOfflineBadgeSummary,
+  shouldShowUpdatePrompt,
+} from './utils/offlineStatus';
 
 function downloadTextFile(content: string, filename: string, mimeType: string) {
   const blob = new Blob([content], { type: mimeType });
@@ -115,6 +123,36 @@ export default function App() {
     persisted: boolean;
   }>({ supported: false, persisted: false });
   const [savedProjects, setSavedProjects] = useState<StoredProjectSummary[]>([]);
+
+  const isOnline = useOnlineStatus();
+  const pwa = usePwaLifecycle();
+  const offlineSummary = useMemo(
+    () =>
+      getOfflineBadgeSummary({
+        isOnline,
+        offlineReady: pwa.offlineReady,
+        needRefresh: pwa.needRefresh,
+        swSupported: pwa.swSupported,
+        swActive: pwa.swActive,
+        storageSupported: storagePersistence.supported,
+        storagePersisted: storagePersistence.persisted,
+        saveStatus,
+      }),
+    [
+      isOnline,
+      pwa.offlineReady,
+      pwa.needRefresh,
+      pwa.swSupported,
+      pwa.swActive,
+      storagePersistence.supported,
+      storagePersistence.persisted,
+      saveStatus,
+    ],
+  );
+  const showSwUpdatePrompt = shouldShowUpdatePrompt(
+    pwa.needRefresh,
+    pwa.updateDismissed,
+  );
 
   // Notices, errors & modals
   const [bannerError, setBannerError] = useState<string | null>(null);
@@ -856,9 +894,9 @@ export default function App() {
       {/* Top Toolbar */}
       <header className="flex h-12 lg:h-13 shrink-0 items-center justify-between gap-2.5 border-b border-slate-800 bg-[#0D111A] px-3 lg:px-4 z-30">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex items-center gap-2 shrink-0">
-            <FlaskConical className="h-4 w-4 text-cyan-400" />
-            <h1 className="text-sm lg:text-base font-semibold tracking-tight text-white whitespace-nowrap">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <FlaskConical className="h-4 w-4 text-cyan-400 shrink-0" />
+            <h1 className="text-sm lg:text-base font-semibold tracking-tight text-white truncate">
               Molecule ID Labeller
             </h1>
           </div>
@@ -975,6 +1013,13 @@ export default function App() {
               <span className="hidden 2xl:inline">Load Progress</span>
             </button>
           </div>
+
+          <OfflineStatusBadge
+            summary={offlineSummary}
+            needRefresh={pwa.needRefresh}
+            isUpdating={pwa.isUpdating}
+            onApplyUpdate={() => void pwa.applyUpdate()}
+          />
 
           <PWAInstallButton />
 
@@ -1585,6 +1630,15 @@ export default function App() {
           onCancel={() => setShowRequiredMoleculesModal(false)}
         />
       )}
+
+      <ServiceWorkerToast
+        showUpdatePrompt={showSwUpdatePrompt}
+        showOfflineReadyNotice={pwa.offlineReadyNoticeVisible}
+        isUpdating={pwa.isUpdating}
+        onApplyUpdate={() => void pwa.applyUpdate()}
+        onDismissUpdate={pwa.dismissUpdate}
+        onDismissOfflineReady={pwa.dismissOfflineReadyNotice}
+      />
     </div>
   );
 }
